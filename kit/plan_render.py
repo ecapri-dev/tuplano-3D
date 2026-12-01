@@ -36,7 +36,7 @@ def arg(name, default=None):
 
 
 HOUSE = os.path.abspath(arg("--house", os.path.join(HERE, "..", "casas", "casa1")))  # the design folder: build.py and its labels
-DEFAULT_OUT = os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or os.environ.get("BLUEPRINT_OUT") or "simulab-arqui-out",
+DEFAULT_OUT = os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or "simulab-arqui-out",
                            os.path.basename(HOUSE), "plano_dibujo.png")  # where the film looks for it first
 
 

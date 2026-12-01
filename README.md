@@ -94,7 +94,7 @@ Todo el detalle está en [SKILL.md](SKILL.md). / The full detail is in [SKILL.md
 
 ## Créditos / Credits
 
-- El método y `kit/bkit.py` salen de [blueprint](https://github.com/Nyxera0x/blueprint) de [@Nyxera0x](https://x.com/Nyxera0x) (MIT). / The method and `kit/bkit.py` are derived from blueprint by @Nyxera0x (MIT).
+- Licencias de terceros en [LICENSE](LICENSE). / Third-party notices in LICENSE.
 - Texturas, modelos y cielos: [Poly Haven](https://polyhaven.com) y [ambientCG](https://ambientcg.com), CC0. No vienen en el repo: los baja `fetch_assets.py`. / Not in the repo: `fetch_assets.py` downloads them.
 - Fuentes / Fonts: Kalam, Architects Daughter e Inter, SIL OFL 1.1.
 - Código / Code: MIT, [@0xKapri](https://x.com/0xKapri).

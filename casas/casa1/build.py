@@ -44,7 +44,7 @@ from bkit import box, cyl, obox, light, place, place_variant, textured, principl
 OPTS, SHOTS = K.args(("hero", "dollhouse", "patio", "living"))
 scene = K.setup(OPTS, samples=128)
 FILM = K.FILM
-OUT = str(OPTS.get("out", os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or os.environ.get("BLUEPRINT_OUT") or "simulab-arqui-out", "casa1")))
+OUT = str(OPTS.get("out", os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or "simulab-arqui-out", "casa1")))
 os.makedirs(OUT, exist_ok=True)
 random.seed(26)
 t0 = time.time()

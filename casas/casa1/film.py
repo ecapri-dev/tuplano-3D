@@ -1,4 +1,4 @@
-"""CASA 1 + PATIO, the film (SIMULAB ARQUI; the method comes from Nyxera0x/blueprint, MIT). It opens straight down on
+"""CASA 1 + PATIO, the film (SIMULAB ARQUI). It opens straight down on
 the hand-drawn colour sketch (plano_dibujo.png from kit/plan_render.py) lying on a desk, and the parts start landing
 on their own lines at once, already in their final materials: footings, castillos, 1,772 blocks course by course,
 lintels, the bond beam, plaster, tiles and planks, windows, doors, furniture, the roof slab, then the patio: the deck
@@ -38,7 +38,7 @@ t_start = time.time()
 FPS = 30
 T_END = float(OPTS.get("end", 33.8))
 NF = int(round(T_END * FPS))
-OUTDIR = str(OPTS.get("out", os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or os.environ.get("BLUEPRINT_OUT") or "simulab-arqui-out", "casa1", "film")))
+OUTDIR = str(OPTS.get("out", os.path.join(os.environ.get("SIMULAB_ARQUI_OUT") or "simulab-arqui-out", "casa1", "film")))
 os.makedirs(OUTDIR, exist_ok=True)
 
 

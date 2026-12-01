@@ -10,7 +10,7 @@ import json
 import os
 import subprocess
 
-ROOT = os.environ.get("SIMULAB_ARQUI_ASSETS") or os.environ.get("BLUEPRINT_ASSETS") or os.path.join(os.path.expanduser("~"), ".simulab-arqui", "assets")
+ROOT = os.environ.get("SIMULAB_ARQUI_ASSETS") or os.path.join(os.path.expanduser("~"), ".simulab-arqui", "assets")
 UA = "simulab-arqui-asset-fetch"
 MODELS = ["coffee_table_round_01", "modern_arm_chair_01", "potted_plant_01", "potted_plant_02", "potted_plant_04", "bar_chair_round_01",
           "ceramic_vase_01", "decorative_book_set_01", "outdoor_table_chair_set_01", "shrub_01", "shrub_04", "grass_medium_01",

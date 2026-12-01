@@ -11,7 +11,7 @@ import bpy
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 opts = {argv[i][2:]: argv[i + 1] for i in range(0, len(argv) - 1, 2) if argv[i].startswith("--")}
-root = os.environ.get("SIMULAB_ARQUI_OUT") or os.environ.get("BLUEPRINT_OUT") or "simulab-arqui-out"
+root = os.environ.get("SIMULAB_ARQUI_OUT") or "simulab-arqui-out"
 frames_dir = opts.get("frames", os.path.join(root, "casa1", "film"))
 out = opts.get("out", os.path.join(root, "casa1", "casa1_film_master.mp4"))
 files = sorted(f for f in glob.glob(os.path.join(frames_dir, "f_*.png")) if os.path.getsize(f) > 0)

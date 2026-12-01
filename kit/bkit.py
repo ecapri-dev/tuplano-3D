@@ -4,7 +4,7 @@ CC0 Poly Haven materials and models, box/cylinder primitives, lights, cameras.
 Usage inside a scene script run by Blender:
     sys.path.insert(0, <skill>/kit); import bkit as K
 
-Derived from the kit of blueprint by @Nyxera0x (github.com/Nyxera0x/blueprint, MIT License); see LICENSE.
+Third-party notices: see LICENSE.
     OPTS, SHOTS = K.args(); K.setup(OPTS)
     K.STAGE[0] = "frame"; K.box("post", ...)
 
@@ -21,7 +21,7 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix, Vector, noise
 
-ASSET_DIR = os.environ.get("SIMULAB_ARQUI_ASSETS") or os.environ.get("BLUEPRINT_ASSETS") or os.path.join(os.path.expanduser("~"), ".simulab-arqui", "assets")
+ASSET_DIR = os.environ.get("SIMULAB_ARQUI_ASSETS") or os.path.join(os.path.expanduser("~"), ".simulab-arqui", "assets")
 ASSETS = json.load(open(os.path.join(ASSET_DIR, "assets.json"))) if os.path.exists(os.path.join(ASSET_DIR, "assets.json")) else {}
 
 

@@ -60,17 +60,17 @@ Run them from the user's project folder: the stills, the sketch (`plano_dibujo.p
 
 ## Rules that cost a day each
 
-- **Khronos PBR Neutral** for the view transform: AgX turns a sunset orange into beige (from blueprint).
+- **Khronos PBR Neutral** for the view transform: AgX turns a sunset orange into beige.
 - **`--strict` for every final render.** Flat fallback colours are the first thing that makes it look fake.
 - **One render at a time.**
 - **Asset paths move.** `assets.json` keeps absolute paths; `bkit` finds each file again under the asset folder when it was copied from a Mac to a PC.
-- **Glass:** thin, Transparent mixed with Glossy by Fresnel, no refraction. Smooth shading on an unbevelled box turns glazing into lenses (from blueprint).
-- **Poly Haven sets** (a row of shrubs, a heap of rocks) are split into single plants and rocks (from blueprint).
-- **A Mix node clamps its factor:** turn `clamp_factor` off to add a sun disc or a halo over a sky (from blueprint).
-- **Painted tile joints double up** once a slab is cut into real tiles for the film: drop the painted joints there (from blueprint).
-- **Motion blur on thousands of moving parts eats memory:** `film.py` bakes the bevels into the meshes before keying; on an 8 GB card also use decimated copies of the heavy scanned trees (from blueprint).
+- **Glass:** thin, Transparent mixed with Glossy by Fresnel, no refraction. Smooth shading on an unbevelled box turns glazing into lenses.
+- **Poly Haven sets** (a row of shrubs, a heap of rocks) are split into single plants and rocks.
+- **A Mix node clamps its factor:** turn `clamp_factor` off to add a sun disc or a halo over a sky.
+- **Painted tile joints double up** once a slab is cut into real tiles for the film: drop the painted joints there.
+- **Motion blur on thousands of moving parts eats memory:** `film.py` bakes the bevels into the meshes before keying; on an 8 GB card also use decimated copies of the heavy scanned trees.
 - **A plan from a brochure or a listing stays with the person who brought it.** Never commit it, and never commit the downloaded assets.
 
 ## Credits
 
-The method and `kit/bkit.py` are derived from [blueprint](https://github.com/Nyxera0x/blueprint) by @Nyxera0x (MIT). Materials, models and skies: Poly Haven and ambientCG, CC0, downloaded by `fetch_assets.py`. Fonts: Kalam, Architects Daughter and Inter (SIL OFL 1.1). Code: MIT, ecapri-dev (@0xKapri).
+Third-party notices are in LICENSE. Materials, models and skies: Poly Haven and ambientCG, CC0, downloaded by `fetch_assets.py`. Fonts: Kalam, Architects Daughter and Inter (SIL OFL 1.1). Code: MIT, ecapri-dev (@0xKapri).
