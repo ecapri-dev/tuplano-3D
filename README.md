@@ -21,7 +21,7 @@
 ## Instalar / Install
 
 ```
-npx skills add ecapri-dev/simulab-arqui -g -a claude-code
+npx skills add ecapri-dev/tuplano-3D -g -a claude-code
 pip install -r ~/.claude/skills/simulab-arqui/requirements.txt
 python3 ~/.claude/skills/simulab-arqui/casas/casa1/fetch_assets.py
 ```
