@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Emiliano Cabanas Prieto
+Copyright (c) 2026 Emiliano Cabanas Prieto (ecapri-dev, @0xKapri)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party notices
+
+kit/bkit.py and the method this skill follows are derived from blueprint
+(https://github.com/Nyxera0x/blueprint), released under the MIT License:
+
+  Copyright (c) 2026 Nyxera0x
+  Copyright (c) 2026 whaleyxbt
+
+  The same MIT permission notice above applies to those portions.
+
+kit/fonts: Kalam, Architects Daughter and Inter, each under the SIL Open Font
+License 1.1 (see the OFL-*.txt files next to them).
+
+Textures, models and skies are not in this repository. fetch_assets.py
+downloads them from Poly Haven and ambientCG, both CC0.

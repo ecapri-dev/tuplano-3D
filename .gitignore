@@ -1,0 +1,6 @@
+simulab-arqui-out/
+*_passes/
+__pycache__/
+*.pyc
+.DS_Store
+casas/*/plano_dibujo.png
