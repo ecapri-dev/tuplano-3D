@@ -1,7 +1,7 @@
 """SIMULAB ARQUI: the soundtrack of a film, made from its timeline.json. No samples, no downloads: everything is
 synthesised with numpy, so it never needs a licence.
 
-  - every part that lands makes a short hit that matches its material (block, wood, tile, glass, metal, plants),
+  - every part that lands clicks into place like a plastic brick (--style real: a hit per real material),
     thinned when hundreds land at once so the build sounds busy but never like static
   - a soft whoosh grows with the number of parts in the air
   - the wave: a swell and a low boom; then an evening ambience (a little wind and crickets)
@@ -53,8 +53,36 @@ def bandnoise(n, lo, hi, rng):
     return y / (np.abs(y).max() + 1e-9)
 
 
+STYLE = "lego"  # lego: every part clicks into place like a plastic brick; real: a sound per real material
+
+
+def lego(material, size, rng):
+    """a plastic brick snapping on: a light contact, then the snap 10-25 ms later, and a short hollow ring"""
+    s = float(np.clip(size, 0.05, 3.0))
+    n = int(SR * 0.09)
+    t = np.arange(n) / SR
+    # bigger parts ring lower; each material gets its own small pitch range so the build still has colour
+    base = {"block": 1250, "stone": 1000, "tile": 1550, "wood": 1150, "glass": 1900, "metal": 1700,
+            "plant": 1400, "soft": 1100, "water": 1300}.get(material, 1250)
+    f0 = base / (0.75 + 0.35 * min(s, 2.0)) * rng.uniform(0.9, 1.12)
+    gap = rng.uniform(0.010, 0.024)
+    contact = bandnoise(n, 2500, 9000, rng) * env(n, 0.0003, 0.0025) * 0.45
+    snap = np.zeros(n)
+    k = int(gap * SR)
+    m = n - k
+    snap[k:] = bandnoise(m, 3000, 11000, rng) * env(m, 0.0002, 0.0035)
+    ring = np.zeros(n)
+    tt = t[:m]
+    ring[k:] = (np.sin(2 * np.pi * f0 * tt) + 0.5 * np.sin(2 * np.pi * 2.31 * f0 * tt)) * env(m, 0.0005, 0.016)
+    thock = np.zeros(n)
+    thock[k:] = np.sin(2 * np.pi * rng.uniform(320, 420) * tt) * env(m, 0.0008, 0.010) * min(1.0, 0.4 + 0.4 * s)
+    return (contact + snap * 0.9 + ring * 0.55 + thock * 0.5) * 0.8
+
+
 def hit(material, size, rng):
     """one landing, ~0.05-0.4 s"""
+    if STYLE == "lego":
+        return lego(material, size, rng)
     s = float(np.clip(size, 0.05, 3.0))
     if material in ("block", "stone"):
         n = int(SR * 0.18)
@@ -236,8 +264,11 @@ def sfx(tl, dur, rng):
         tt = np.arange(n) / SR
         thump = np.sin(2 * np.pi * 85 * tt) * env(n, 0.003, 0.03) * 0.6
         scuff = bandnoise(n, 400 if mat != "tile" else 1200, 3500 if mat != "tile" else 6000, rng) * env(n, 0.002, 0.02 if mat == "tile" else 0.035)
-        tone = hit("wood", 0.4, rng) * 0.25 if mat == "wood" else 0
-        add(out, (thump + scuff * 0.5) * (0.5 if i % 2 else 0.42) + tone, ts)
+        add(out, (thump + scuff * 0.5) * (0.5 if i % 2 else 0.42), ts)
+        if mat == "wood":  # the deck boards answer a little
+            n2 = int(SR * 0.1)
+            t2 = np.arange(n2) / SR
+            add(out, np.sin(2 * np.pi * rng.uniform(380, 460) * t2) * env(n2, 0.002, 0.03) * 0.12, ts)
     return reverb(out, 1.1, 0.18, rng)[: nt]
 
 
@@ -259,8 +290,11 @@ def main():
     ap.add_argument("--music", type=float, default=1.0, help="music level (0 = none)")
     ap.add_argument("--sfx", type=float, default=1.0, help="sound effects level")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--style", choices=("lego", "real"), default="lego", help="lego: plastic brick clicks; real: real materials")
     ap.add_argument("--wav", help="also keep the mixed audio as a WAV here")
     a = ap.parse_args()
+    global STYLE
+    STYLE = a.style
     tl = json.load(open(a.timeline, encoding="utf-8"))
     dur = float(tl["duration"])
     rng = np.random.default_rng(a.seed)
