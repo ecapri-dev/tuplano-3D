@@ -115,3 +115,13 @@ Corrige la lista con números en el script y vuelve a renderizar. Para cuando la
 7. Render one frame at a time on one GPU, 8 stills first, then check the film for black and frozen frames.
 One stage per reply.
 ```
+
+## 12. Una plantilla nueva / A new template
+
+```
+/simulab-arqui Copia la plantilla [casas/cafeteria] a ./casas/[mi-local] y cambia solo plan.py para: [una panadería de 8 x 12 m con horno, vitrinas, mostrador y 4 mesas].
+1. Primero los números: muros, vanos, cuartos y muebles en metros, y dime qué no cuadra.
+2. Usa los muebles y el entorno que ya trae kit/arqui.py; si falta una pieza, agrégala al kit para reusarla.
+3. Ruta de la cámara: de la calle a la puerta y a la vista final, sin pasar por muros (revísalo con --no-render).
+4. Corre plan_labels.py y dame el comando para renderizar en mi PC con -House casas\[mi-local].
+```

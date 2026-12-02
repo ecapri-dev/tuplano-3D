@@ -61,11 +61,11 @@ Add-Type -Namespace SimulabArqui -Name Power -MemberDefinition '[DllImport("kern
 [void][SimulabArqui.Power]::SetThreadExecutionState([uint32]2147483649)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
 
 try {
-    # 1. Texturas y modelos CC0 de Poly Haven y ambientCG, solo si faltan
-    if (-not (Test-Path (Join-Path $assetDir "assets.json"))) {
-        Write-Host "Bajando texturas y modelos a $assetDir (solo la primera vez, ~1.1 GB)..."
+    # 1. Texturas y modelos CC0 de Poly Haven y ambientCG, solo si faltan (un diseno con plan.py revisa y baja solo lo suyo)
+    if ((Test-Path (Join-Path $houseDir "plan.py")) -or -not (Test-Path (Join-Path $assetDir "assets.json"))) {
+        Write-Host "Revisando texturas y modelos en $assetDir (baja solo lo que falte; la primera vez ~1.1 GB)..."
         & $B -b --factory-startup -P (Join-Path $houseDir "fetch_assets.py") 2>&1 | Tee-Object -FilePath (Join-Path $logs "fetch.log") |
-            Select-String "model|texture|hdri|ambientcg|FAILED|done"
+            Select-String "assets|model|texture|hdri|ambientcg|FAILED|done"
     }
 
     # 2. El boceto a color: sale de la misma escena, así cada pieza cae justo sobre su dibujo

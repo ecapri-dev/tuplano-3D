@@ -82,7 +82,7 @@ else:
         if st in HIDE_STAGES:
             o.hide_render = True
     for o in bpy.data.objects:
-        if o.name.startswith(("campo", "barda", "banqueta", "calle")):
+        if o.name.startswith(("campo", "barda", "banqueta", "calle", "terreno")):
             o.hide_render = True
     G["INTERIOR"].hide_render = True
     SUN = G["SUN"]  # a high sun from the south-west: short, readable shadows
@@ -123,7 +123,7 @@ else:
     MAT_CAT = np.zeros(len(bpy.data.materials) + 2, dtype=np.int32)
     for i, m in enumerate(bpy.data.materials):
         m.pass_index = i + 1
-        MAT_CAT[i + 1] = CATS.index(category(m.name))
+        MAT_CAT[i + 1] = CATS.index(m.get("plan_cat") or category(m.name))  # a design can tag a material (brick: wall)
         if not m.use_nodes or m.node_tree is None:
             continue
         N, L = m.node_tree.nodes, m.node_tree.links

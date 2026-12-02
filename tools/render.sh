@@ -56,10 +56,10 @@ export SIMULAB_ARQUI_KIT="$SKILL/kit"   # a design copied to your project finds 
 # En Mac, que no se duerma mientras corre (caffeinate se suelta solo al terminar este script)
 command -v caffeinate >/dev/null 2>&1 && { caffeinate -dimsu -w $$ & }
 
-# 1. Texturas y modelos CC0 de Poly Haven y ambientCG, solo si faltan
-if [ ! -f "$ASSET_DIR/assets.json" ]; then
-  echo "Bajando texturas y modelos a $ASSET_DIR (solo la primera vez, ~1.1 GB)..."
-  python3 "$HOUSE_DIR/fetch_assets.py" 2>&1 | tee "$LOGS/fetch.log" | grep -E "model|texture|hdri|ambientcg|FAILED|done"
+# 1. Texturas y modelos CC0 de Poly Haven y ambientCG, solo si faltan (un diseño con plan.py revisa y baja solo lo suyo)
+if [ -f "$HOUSE_DIR/plan.py" ] || [ ! -f "$ASSET_DIR/assets.json" ]; then
+  echo "Revisando texturas y modelos en $ASSET_DIR (baja solo lo que falte; la primera vez ~1.1 GB)..."
+  python3 "$HOUSE_DIR/fetch_assets.py" 2>&1 | tee "$LOGS/fetch.log" | grep -E "assets|model|texture|hdri|ambientcg|FAILED|done"
 fi
 
 # 2. El boceto a color

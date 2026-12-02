@@ -34,6 +34,11 @@ MATERIAL = {
     "furniture": "wood", "beds": "soft", "rug": "soft", "decor": "wood", "loungers": "wood", "outdoor": "wood",
     "swing": "metal", "doghouse": "wood", "veggies": "plant", "water": "water", "roof": "stone",
     "parapet": "stone", "roof_items": "metal",
+    # the stages of the designs built with kit/arqui.py
+    "street": "stone", "sidewalk": "stone", "parking": "stone", "stalls": "soft", "portal": "stone", "portal_floor": "tile",
+    "portal_roof": "stone", "veneer": "stone", "cladding": "wood", "rafters": "wood", "roof_deck": "wood", "gable": "wood",
+    "railing": "wood", "signs": "metal", "awning": "soft", "planters": "stone", "umbrellas": "soft", "lights_ext": "metal",
+    "firepit": "stone", "barda": "block",
 }
 
 
@@ -257,9 +262,16 @@ def sfx(tl, dur, rng):
         inside = (tt + w + 0.6 > T["door"]) & (tt + w + 0.6 < T["deck"])
         amb[inside] *= 0.35
         out[int(SR * (w + 0.6)):int(SR * (w + 0.6)) + n] += amb
-    # footsteps: stone path outside, tile inside, wood on the deck
+    # footsteps: what each step lands on (timeline "surfaces"), else stone path outside, tile inside, wood on the deck
+    surf = tl.get("surfaces") or []
     for i, ts in enumerate(tl.get("steps", [])):
-        mat = "tile" if T["door"] <= ts < T["deck"] else ("wood" if ts >= T["deck"] else "stone")
+        mat = surf[i] if i < len(surf) else ("tile" if T["door"] <= ts < T["deck"] else ("wood" if ts >= T["deck"] else "stone"))
+        if mat in ("gravel", "grass"):  # a crunch or a soft brush, no hard thump
+            n = int(SR * 0.22)
+            tt = np.arange(n) / SR
+            crunch = bandnoise(n, 900 if mat == "gravel" else 300, 6000 if mat == "gravel" else 2500, rng) * env(n, 0.004, 0.07 if mat == "gravel" else 0.05)
+            add(out, crunch * (0.35 if mat == "gravel" else 0.2) * (1.0 if i % 2 else 0.85), ts)
+            continue
         n = int(SR * 0.16)
         tt = np.arange(n) / SR
         thump = np.sin(2 * np.pi * 85 * tt) * env(n, 0.003, 0.03) * 0.6

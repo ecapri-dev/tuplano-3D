@@ -7,9 +7,9 @@ description: Turn a floor plan (a photo, a PDF, a pen sketch or a few dimensions
 
 One plan, one film. It opens on a colour sketch of the plan lying on a desk: a floor plan cut at 1.2 m, ink and watercolour, hand-lettered labels. In 10 seconds the building assembles on top of it, part by part and already in its final materials, while the camera spirals down. Then a wave runs out from the house: the paper becomes the lot, the studio becomes a golden-hour sky and the lights come on. The camera walks in through the front door at eye height and ends on the best view.
 
-The example, Casa 1 + patio, is 4,748 parts: 1,772 blocks course by course, 544 floor pieces, 845 fence pickets. It is also the template: a new design is a copy of `casas/casa1` with a new `build.py`.
+The example, Casa 1 + patio, is 4,748 parts: 1,772 blocks course by course, 544 floor pieces, 845 fence pickets, written by hand in `casas/casa1/build.py`. Four templates are written as data instead (`casas/barberia`, `casas/cafeteria`, `casas/montana`, `casas/plaza`): one `plan.py` each, built by the shared engine `kit/arqui.py` and filmed by `kit/filmkit.py`. A new design is a copy of the closest template with a new `plan.py`.
 
-`SKILL_DIR` is the folder this file lives in. Put each new design in the user's own project (copy `casas/casa1` to `./casas/<name>`) and the renders in `./simulab-arqui-out/`, never inside `SKILL_DIR`.
+`SKILL_DIR` is the folder this file lives in. Put each new design in the user's own project (copy a template to `./casas/<name>`) and the renders in `./simulab-arqui-out/`, never inside `SKILL_DIR`.
 
 ## First run
 
@@ -29,6 +29,11 @@ The second line downloads the CC0 textures, models and sky once (about 1.1 GB, P
 | `casas/casa1/fetch_assets.py` | The CC0 assets this design uses. |
 | `casas/casa1/plan_labels.py` | The hand-lettered labels of the sketch (rooms with m², patio, dimensions, north, scale, title), from the same numbers. |
 | `casas/casa1/draw_plan.py` | The ink plan on paper, from the same numbers (to check the reading before building). |
+| `casas/barberia`, `cafeteria`, `montana`, `plaza` | The templates. `plan.py` is the whole design as data (see "Templates" below); `build.py`, `film.py`, `plan_labels.py` and `fetch_assets.py` are the same file in every template and only point the kit at their folder. |
+| `kit/arqui.py` | The engine a template's `build.py` runs: footings to roof (flat slab with parapet, tinaco and condensers, or a gable on exposed rafters with a vault), plaster, stone veneer and timber cladding, floors tile by tile (tile, small, wood, polished, checker), windows, shop fronts and glass doors, a furniture library, 3D letters, the site and the neighbours. |
+| `kit/filmkit.py` | The film of a template: the same film as Casa 1, the walk from plan.py `FILM`, every step's floor material in `timeline.json`. |
+| `kit/labels.py` | The sketch lettering of a template (rooms, site labels, neighbours hatched, dimensions, title block). |
+| `kit/fetch.py` | The asset download: the core set plus plan.py `MODELS` and `TEXTURES`, skipping what is already there. |
 | `kit/bkit.py` | Blender helpers: Cycles setup, materials from scans, primitives, lights, parts and stages. |
 | `kit/plan_render.py` | The colour sketch of any design (`--house`). |
 | `kit/encode.py` | Frames to MP4 with Blender's own FFmpeg. |
@@ -58,7 +63,22 @@ Run them from the user's project folder: the stills, the sketch (`plano_dibujo.p
 9. **One render at a time, on one GPU.** Two jobs at once ran Metal out of memory on a Mac and disconnected it. `tools/render.sh` and `tools/render_pc.ps1` keep the machine awake, fetch missing assets, draw the sketch if it is missing, render and encode; a stopped render resumes where it stopped (delete an empty frame first).
 10. **Sound it.** `python3 "$SKILL_DIR/kit/audio.py" --video film.mp4 --timeline film/timeline.json --out film_audio.mp4` (levels with `--music` and `--sfx`).
 11. **Check the film, not the code.** `ffmpeg -i film.mp4 -vf "blackdetect=d=0.05:pic_th=0.95,freezedetect=n=0.001:d=0.2" -an -f null -` must find no black frames, and the only freeze should be the 0.4 s hold on the sketch.
-12. **A new design is a copy.** Copy `casas/casa1` to `./casas/<name>`. Change `build.py` (WALLS, OPENINGS, ROOMS, the lot, the stages, the furniture, the site), `plan_labels.py` (names and areas) and `fetch_assets.py` if it needs new assets. In `film.py` change only the camera route (points measured on the plan: the door, each room, the final view) and the landing windows of any new stage. Then run everything with `--house ./casas/<name>`. A design copied out of the skill finds the kit by itself (the installed skill in `~/.claude/skills/simulab-arqui`, or `SIMULAB_ARQUI_KIT`).
+12. **A new design is a copy.** Copy the closest template to `./casas/<name>` and rewrite `plan.py` only (below). Run `python3 casas/<name>/plan_labels.py` for the lettering, then everything with `--house ./casas/<name>`; the render scripts fetch any model or texture it adds. A design copied out of the skill finds the kit by itself (the installed skill in `~/.claude/skills/simulab-arqui`, or `SIMULAB_ARQUI_KIT`). Check the walk before the long render: `film.py -- --no-render` prints the route length, the steps and where the door is, and a camera that crosses a wall shows in the first still past the door.
+
+## Templates: plan.py
+
+Metres; x along the front, y from the front wall back, z up from the ground or sidewalk. Furniture faces -y, turned by its angle (90 faces +x, -90 faces -x, 180 faces +y).
+
+- `SX, SY, Z0, H`: the footprint, the floor over the ground, floor to slab (or to the wall plate under a gable).
+- `WALLS`: `((ax, ay), (bx, by), thickness, trim at a, trim at b, exterior)`; outside walls counter-clockwise (outside on the right).
+- `OPENINGS`: `(wall, distance from a, width, sill, height, kind, extra)`; kinds `window`, `store` (shop front: `module`, `transom`), `fixed`, `slide` (`leaves`, `park`), `door` (`swing`, `hinge`, `mat`, `main`), `glassdoor` (`double`, `transom_to`), `gap`.
+- `ROOMS`: `name: (x0, y0, x1, y1, floor)`; floors `tile`, `small`, `wood`, `polished`, `checker`. `ROOM_NAMES` for the sketch.
+- `FINISH`: `ext`, `int`, `front`, `plinth`, per-wall `walls`, `accents` (wall, side, from, to, material), `veneer` (stone base), `cladding` (boards), `colors`, `ctx_colors`.
+- `ROOF`: `{"kind": "flat", "parapet", "front_up", "drip", "items": [("tank"|"ac"|"solar"|"vent"|"skylight", x, y)]}` or `{"kind": "gable", "ridge_y", "rise", "over", "over_x", "vault": (x0, x1), "gables": [walls]}`.
+- `FURN`: `(kind, (x, y), angle, extra)`. Kinds: sofa, coffee, rug, armchair, dining, chair, bistro, plant, bed, bedQ, night, wardrobe, counter, fridge, island, stool, toilet, sink, shower, console, bench, reception, station, barber_chair, shelf (`items`: products, books, notebooks, boxes, cups, coffee, groceries, plants, towels, stock), washbasin, tv, bar, espresso, display, cafe_table, menu, store_counter, cooler, flower_stand, fireplace, floor_lamp, sideboard, washer, prep, range, desk, printer, coat, pendant, rack, art, neon, side_table, clock, ledge, outdoor_set, lounger, wall_lamp.
+- `SITE`: street, sidewalk, pavers, deck (`steps`, `rail`), planter, tree, pole, sign (3D letters), cross, awning, umbrella, string_lights, lamp, neighbor (context), ctx (context slab), portal, parking (`rows`), firepit, rock, path, gravel, barda, bike_rack, ground, terrain (mountain), furn (any furniture outside).
+- `LOT`, `GROUND`, `GRASS`, `LABELS`, `HATCH`, `HERO`, `SHOTS`, `MODELS`, `TEXTURES`.
+- `FILM`: `route` (points from the sky to the end; 2D points get eye height over whatever floor is below), `door`, `walk_from` (where walking starts, if before the door), `door_look`, `end_look`, `paper_z` (under a street that sits below the sidewalk), `sun_az`, `sun_el`, `windows` (landing windows per stage).
 
 ## Rules that cost a day each
 
