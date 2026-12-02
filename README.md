@@ -84,6 +84,7 @@ Todo el detalle está en [SKILL.md](SKILL.md). / The full detail is in [SKILL.md
 | `kit/bkit.py` | Ayudas de Blender: Cycles, materiales escaneados, piezas y etapas. / Blender helpers: Cycles, scanned materials, parts and stages. |
 | `kit/plan_render.py` | El boceto a color de cualquier diseño (`--house`). / The colour sketch of any design. |
 | `kit/encode.py` | De cuadros a MP4 con el FFmpeg de Blender. / Frames to MP4 with Blender's FFmpeg. |
+| `kit/audio.py` | El audio desde `timeline.json`: un golpe por pieza según su material, la ola, pasos, ambiente y piano original. / The soundtrack from `timeline.json`. |
 | `tools/` | `render.sh` (Mac/Linux) y `render_pc.ps1` (Windows): boceto, película y MP4 en un comando. / Sketch, film and MP4 in one command. |
 
 ## Tu siguiente diseño / Your next design

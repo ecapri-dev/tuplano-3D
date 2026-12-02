@@ -32,6 +32,7 @@ The second line downloads the CC0 textures, models and sky once (about 1.1 GB, P
 | `kit/bkit.py` | Blender helpers: Cycles setup, materials from scans, primitives, lights, parts and stages. |
 | `kit/plan_render.py` | The colour sketch of any design (`--house`). |
 | `kit/encode.py` | Frames to MP4 with Blender's own FFmpeg. |
+| `kit/audio.py` | The soundtrack from `timeline.json`: a hit per landing by material, the wave, footsteps, evening ambience and calm original piano, at -14 LUFS, muxed onto the MP4 (numpy + ffmpeg, no samples). |
 | `tools/render.sh`, `tools/render_pc.ps1` | Sketch, film and MP4 in one command (macOS/Linux, Windows + NVIDIA). |
 
 ```
@@ -55,8 +56,9 @@ Run them from the user's project folder: the stills, the sketch (`plano_dibujo.p
 7. **Light sells the film.** While it builds: a warm, low key light from the west over a cool, dim studio, so each part and its shadow stand out. After the wave: a procedural sky (multiple scattering) with the sun 17 degrees over the horizon on the same azimuth, so the shadows do not jump; warm facades, long shadows, a little bloom on windows and pool lights, interior exposure up. Tone mapping Khronos PBR Neutral. Tune with `--sun_el 17 --sun 5.6 --day_ev 0.35 --in_ev 1.1`, or `--sky hdri` for the midday HDRI sky.
 8. **Preview before the long render.** Single moments with `--stills 0.4,6,11.8,21,29`, or the whole film at low quality with `--res 480x270 --samples 6 --step 3`.
 9. **One render at a time, on one GPU.** Two jobs at once ran Metal out of memory on a Mac and disconnected it. `tools/render.sh` and `tools/render_pc.ps1` keep the machine awake, fetch missing assets, draw the sketch if it is missing, render and encode; a stopped render resumes where it stopped (delete an empty frame first).
-10. **Check the film, not the code.** `ffmpeg -i film.mp4 -vf "blackdetect=d=0.05:pic_th=0.95,freezedetect=n=0.001:d=0.2" -an -f null -` must find no black frames, and the only freeze should be the 0.4 s hold on the sketch.
-11. **A new design is a copy.** Copy `casas/casa1` to `./casas/<name>`. Change `build.py` (WALLS, OPENINGS, ROOMS, the lot, the stages, the furniture, the site), `plan_labels.py` (names and areas) and `fetch_assets.py` if it needs new assets. In `film.py` change only the camera route (points measured on the plan: the door, each room, the final view) and the landing windows of any new stage. Then run everything with `--house ./casas/<name>`. A design copied out of the skill finds the kit by itself (the installed skill in `~/.claude/skills/simulab-arqui`, or `SIMULAB_ARQUI_KIT`).
+10. **Sound it.** `python3 "$SKILL_DIR/kit/audio.py" --video film.mp4 --timeline film/timeline.json --out film_audio.mp4` (levels with `--music` and `--sfx`).
+11. **Check the film, not the code.** `ffmpeg -i film.mp4 -vf "blackdetect=d=0.05:pic_th=0.95,freezedetect=n=0.001:d=0.2" -an -f null -` must find no black frames, and the only freeze should be the 0.4 s hold on the sketch.
+12. **A new design is a copy.** Copy `casas/casa1` to `./casas/<name>`. Change `build.py` (WALLS, OPENINGS, ROOMS, the lot, the stages, the furniture, the site), `plan_labels.py` (names and areas) and `fetch_assets.py` if it needs new assets. In `film.py` change only the camera route (points measured on the plan: the door, each room, the final view) and the landing windows of any new stage. Then run everything with `--house ./casas/<name>`. A design copied out of the skill finds the kit by itself (the installed skill in `~/.claude/skills/simulab-arqui`, or `SIMULAB_ARQUI_KIT`).
 
 ## Rules that cost a day each
 
