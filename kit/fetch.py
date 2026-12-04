@@ -11,6 +11,7 @@ import json
 import os
 import runpy
 import subprocess
+import time
 import zipfile
 
 ROOT = os.environ.get("SIMULAB_ARQUI_ASSETS") or os.path.join(os.path.expanduser("~"), ".simulab-arqui", "assets")
@@ -24,16 +25,32 @@ HDRI = ["kloofendal_48d_partly_cloudy_puresky"]
 ACG = {"acg_grass": "grass", "acg_soil": "ground soil", "acg_stones": "paving stones"}
 
 
+TRIES = 4  # curl's --retry skips connection errors (a dropped TLS handshake, exit 35 on Windows): retry those here
+
+
+def _run(cmd, **kw):
+    """Run curl, retrying a failed connection after 2, 4 and 8 s. An HTTP error (exit 22, e.g. a 404) is not retried."""
+    for k in range(TRIES):
+        try:
+            return subprocess.run(cmd, check=True, **kw)
+        except subprocess.CalledProcessError as e:
+            if e.returncode == 22 or k == TRIES - 1:
+                raise
+            wait = 2 ** (k + 1)
+            print(f"  curl exit {e.returncode} on {cmd[-1].rsplit('/', 1)[-1]}: retry {k + 1}/{TRIES - 1} in {wait} s", flush=True)
+            time.sleep(wait)
+
+
 def curl(url, path=None):
-    cmd = ["curl", "-sSfL", "--retry", "3", "-A", UA, url]
+    cmd = ["curl", "-sSfL", "--retry", "3", "-A", UA]
     if path:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         if os.path.exists(path) and os.path.getsize(path) > 0:
             return path
-        subprocess.run(cmd + ["-o", path + ".part"], check=True)
+        _run(cmd + ["-o", path + ".part", url])
         os.replace(path + ".part", path)
         return path
-    return json.loads(subprocess.run(cmd, check=True, capture_output=True).stdout)
+    return json.loads(_run(cmd + [url], capture_output=True).stdout)
 
 
 def _have(v):
